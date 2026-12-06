@@ -13,7 +13,7 @@ license: GPL-3.0-or-later
 ---
 #!/bin/bash -e
 # The install is the runtime part of a git checkout (the README's "clone and put
-# it on PATH"): the scripts with bits_helpers/, keys/ and templates/ beside them,
+# it on PATH"): the scripts with src/, site.d/, keys/ and templates/ beside them,
 # which bits finds relative to its own directory. It goes to libexec/bits, not
 # bin/, so a merged view links the directory whole.
 #
@@ -25,13 +25,14 @@ license: GPL-3.0-or-later
 dest="$INSTALLROOT/libexec/bits"
 mkdir -p "$dest/runtime"
 rsync -a --exclude '/.*' --exclude /tests --exclude /docs --exclude /console-backend \
-      --exclude /debian --exclude /tools --exclude '/*.egg-info' --exclude __pycache__ \
+      --exclude /debian --exclude /tools --exclude '*.egg-info' --exclude __pycache__ \
       "$SOURCEDIR/" "$dest/"
-# No .git in the install: bits_helpers/version.py reads the version of an
-# installed package from _version.py, the source's own (0.7-12-g1a2b3c4: the tag,
-# commits since, commit), so a build of main says what it is.
+# No .git in the install: version.py reads the version of an installed package
+# from _version.py beside it, the source's own (0.7-12-g1a2b3c4: the tag, commits
+# since, commit). The package is src/bits, or bits_helpers in an older bits.
 desc=$(git -c safe.directory="$SOURCEDIR" -C "$SOURCEDIR" describe --tags --long 2> /dev/null) || desc=$PKGVERSION
-printf 'version = "%s"\n' "$desc" > "$dest/bits_helpers/_version.py"
+pkg="$dest/src/bits"; [ -d "$pkg" ] || pkg="$dest/bits_helpers"
+printf 'version = "%s"\n' "$desc" > "$pkg/_version.py"
 # Static archives and pkg-config files are for building against, not running.
 for d in "${BITS_PYTHON_ROOT:?}"/{bin,lib} "${TCL_ROOT:?}"/{bin,lib} "${ENVIRONMENT_MODULES_ROOT:?}"/{bin,libexec}; do
   mkdir -p "$dest/runtime/${d##*/}"

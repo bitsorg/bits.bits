@@ -36,7 +36,7 @@ point exists only on CVMFS.
 ## Recipes
 
 - **`bits`** installs the runtime part of a bits checkout (the scripts with
-  `bits_helpers/`, `keys/` and `templates/` beside them) under `libexec/bits`, and
+  `src/`, `site.d/`, `keys/` and `templates/` beside them) under `libexec/bits`, and
   copies the three packages below, which it needs only to build, into
   `libexec/bits/runtime`, and checks that nothing in it loads a library from the
 host other than the C library (and `libgcc_s`), or through a search path that
