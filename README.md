@@ -155,8 +155,8 @@ must include it.
 
 ## Open points
 
-- **bits needs three changes.** The `runtime/` lookup (in `bits` and
-  `bitsStore`), the `$BITS_REUSE_FROM` default of `--reuse-from` and the
+- **bits needs three changes.** The `runtime/` lookup (in `bits`), the
+  `$BITS_REUSE_FROM` default of `--reuse-from` and the
   `$BITS_CVMFS_PREFIX` module trees must be in the bits release that `bits.sh`
   builds.
 - **Reuse reads the community's CVMFS modules tree** at the start of every build
